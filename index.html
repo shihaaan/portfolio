@@ -280,11 +280,9 @@ th, td { text-align: left; vertical-align: top; padding: 11px 10px; border-botto
 .stints thead th { font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--white); }
 .stints .pos { width: 52px; font-family: var(--f-num); font-weight: 700; font-size: 20px; color: var(--muted); padding-top: 14px; }
 .stints .who b { display: block; }
+.stints .cls .now { color: var(--accent); }   /* current roles */
 .stints .who small { display: block; color: var(--muted); font-size: 0.9rem; }
 .stints .cls { font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: right; padding-top: 15px; }
-.stints tr.now td { background: var(--accent-fill); color: var(--on-accent); }
-.stints tr.now + tr.now td { box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.4); }   /* two current roles: keep them as two rows */
-.stints tr.now .pos, .stints tr.now small, .stints tr.now .cls { color: var(--on-accent); }
 @media (max-width: 480px) {
   .stints, .stints tbody, .stints tr, .stints td { display: block; }
   .stints thead { display: none; } .stints caption { display: block; }
@@ -498,8 +496,8 @@ footer b { color: var(--label-hi); }
           <caption class="tag"><b>Career stints</b> · newest first</caption>
           <thead><tr><th scope="col">Stint</th><th scope="col">Role and team</th><th scope="col" style="text-align:right">Class</th></tr></thead>
           <tbody>
-            <tr class="now"><td class="pos">06</td><td class="who"><b>Founder</b><small>SHIFT Studio, New Zealand</small></td><td class="cls">Now · Creative studio</td></tr>
-            <tr class="now"><td class="pos">05</td><td class="who"><b>IT Support</b><small>Mustard Technology <span aria-hidden="true">→</span><span class="sr-only">, working for</span> Ebbett</small></td><td class="cls">Now · Automotive</td></tr>
+            <tr><td class="pos">06</td><td class="who"><b>Founder</b><small>SHIFT Studio, New Zealand</small></td><td class="cls"><span class="now">Now</span> · Creative studio</td></tr>
+            <tr><td class="pos">05</td><td class="who"><b>IT Support</b><small>Mustard Technology <span aria-hidden="true">→</span><span class="sr-only">, working for</span> Ebbett</small></td><td class="cls"><span class="now">Now</span> · Automotive</td></tr>
             <tr><td class="pos">04</td><td class="who"><b>Service Advisor</b><small>Ebbett Audi &amp; CUPRA</small></td><td class="cls">Automotive</td></tr>
             <tr><td class="pos">03</td><td class="who"><b>Master of Applied IT</b><small>WINTEC, New Zealand</small></td><td class="cls">Master's</td></tr>
             <tr><td class="pos">02</td><td class="who"><b>UX Designer</b><small>Dialog Axiata PLC, Sri Lanka</small></td><td class="cls">Telecommunications</td></tr>
