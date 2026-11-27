@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <title>Shihan #96</title>
 <!-- Apply a saved light/dark choice before the page paints, so it never flashes the other theme. -->
 <script>try { var t = localStorage.getItem("ss96-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
@@ -62,11 +62,6 @@
   --gl: max(16px, env(safe-area-inset-left, 0px));
   --gr: max(16px, env(safe-area-inset-right, 0px));
 }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
-  --tarmac: #f4f4f2; --surface: #ffffff; --line: #dcdcd6; --white: #111111; --muted: #55554f;
-  --accent: #c40000; --label-hi: #c40000; --grid-line: rgba(17, 17, 17, 0.1); --garage: #ececea;
-  --light-off: #d6d6d2; --light-off-ring: #c4c4c0; color-scheme: light;
-} }
 :root[data-theme="light"] {
   --tarmac: #f4f4f2; --surface: #ffffff; --line: #dcdcd6; --white: #111111; --muted: #55554f;
   --accent: #c40000; --label-hi: #c40000; --grid-line: rgba(17, 17, 17, 0.1); --garage: #ececea;
@@ -324,7 +319,7 @@ footer { background: var(--tarmac); }
 .theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme .moon { display: none; }
 .theme:hover { background: var(--surface); }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .theme .sun { display: none; } :root:not([data-theme="dark"]) .theme .moon { display: block; } }
+
 :root[data-theme="light"] .theme .sun { display: none; }
 :root[data-theme="light"] .theme .moon { display: block; }
 :root[data-theme="dark"] .theme .sun { display: block; }
@@ -546,11 +541,10 @@ footer b { color: var(--label-hi); }
 </footer>
 
 <script>
-  // Light/dark switch. With no saved choice the page follows the system setting; a click saves the opposite.
+  // Light/dark switch. Dark is the default for everyone; a click switches and remembers the visitor's choice.
   (function () {
     var root = document.documentElement, btn = document.getElementById('theme');
-    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-    function current() { return root.getAttribute('data-theme') || (media && media.matches ? 'light' : 'dark'); }
+    function current() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
     function label() { var next = current() === 'dark' ? 'light' : 'dark'; btn.setAttribute('aria-label', 'Switch to ' + next + ' mode'); btn.title = 'Switch to ' + next + ' mode'; }
     btn.addEventListener('click', function () {
       var next = current() === 'dark' ? 'light' : 'dark';
@@ -558,7 +552,6 @@ footer b { color: var(--label-hi); }
       try { localStorage.setItem('ss96-theme', next); } catch (e) {}
       label();
     });
-    if (media && media.addEventListener) media.addEventListener('change', label);
     label();
   })();
 
