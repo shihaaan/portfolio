@@ -247,17 +247,17 @@ a.entry:hover .e-go { background: var(--accent-fill); color: var(--on-accent); }
 @media (prefers-reduced-motion: reduce) { .entry, .e-go { transition: none; } a.entry:hover { transform: none; } }
 
 /* ── Driver profile (about) ──────────────────────────────────── */
-/* About: four blocks. Phones read story, cars panel, spec, stints. Desktop pairs blocks of similar size in two rows,
-   story beside the spec and the cars panel beside the stints, and the red panel stretches to the table's height
-   so both rows finish level. */
+/* About: four blocks. Phones read story, cars panel, spec, stints. On desktop the paragraphs sit beside the driver
+   spec (similar heights), then the cars panel and the career stints each run the full width: the stints table is
+   too long to pair with anything, and full width keeps each role on one line, like a results sheet. */
 .profile { display: grid; gap: 40px; grid-template-areas: "story" "passion" "spec" "stints"; }
 .profile > .story { grid-area: story; } .profile > .passion { grid-area: passion; }
 .profile > .spec { grid-area: spec; } .profile > .stints { grid-area: stints; }
 @media (min-width: 980px) {
-  .profile { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "story spec" "passion stints"; gap: 56px 64px; align-items: start; }
-  .profile > .passion { align-self: stretch; margin-top: 10px; display: flex; flex-direction: column; align-items: flex-start; }
-  .profile > .passion a { margin-top: auto; }   /* button sits at the bottom of the stretched panel */
-  .profile > .stints { margin-top: 10px; }
+  .profile { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "story spec" "passion passion" "stints stints"; gap: 56px 64px; align-items: start; }
+  /* cars panel as a wide band: heading, words, button side by side */
+  .profile > .passion { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) auto; gap: 18px 40px; align-items: center; padding: 30px 32px; }
+  .profile > .passion h3, .profile > .passion p { margin: 0; }
 }
 .story { min-width: 0; }
 .story p { margin: 0 0 18px; max-width: 62ch; }
@@ -488,8 +488,9 @@ footer b { color: var(--label-hi); }
           <caption class="tag"><b>Career stints</b> · newest first</caption>
           <thead><tr><th scope="col">Stint</th><th scope="col">Role and team</th><th scope="col" style="text-align:right">Class</th></tr></thead>
           <tbody>
-            <tr><td class="pos">06</td><td class="who"><b>Founder</b><small>SHIFT Studio, New Zealand</small></td><td class="cls"><span class="now">Now</span> · Creative</td></tr>
-            <tr><td class="pos">05</td><td class="who"><b>IT Support</b><small>Mustard Technology <span aria-hidden="true">→</span><span class="sr-only">, working for</span> Ebbett</small></td><td class="cls"><span class="now">Now</span> · Automotive</td></tr>
+            <tr><td class="pos">07</td><td class="who"><b>Founder</b><small>SHIFT Studio, New Zealand</small></td><td class="cls"><span class="now">Now</span> · Creative</td></tr>
+            <tr><td class="pos">06</td><td class="who"><b>IT Support</b><small>Mustard Technology <span aria-hidden="true">→</span><span class="sr-only">, working for</span> Ebbett</small></td><td class="cls"><span class="now">Now</span> · Automotive</td></tr>
+            <tr><td class="pos">05</td><td class="who"><b>Visitor Experience Representative</b><small>Hamilton Gardens, Hamilton Zoo &amp; Waikato Museum</small></td><td class="cls"><span class="now">Now</span> · Tourism</td></tr>
             <tr><td class="pos">04</td><td class="who"><b>Service Advisor</b><small>Ebbett Audi &amp; CUPRA</small></td><td class="cls">Automotive</td></tr>
             <tr><td class="pos">03</td><td class="who"><b>Master of Applied IT</b><small>WINTEC, New Zealand</small></td><td class="cls">Master's</td></tr>
             <tr><td class="pos">02</td><td class="who"><b>UX Designer</b><small>Dialog Axiata PLC, Sri Lanka</small></td><td class="cls">Telecommunications</td></tr>
