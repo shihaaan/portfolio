@@ -118,7 +118,7 @@ svg { max-width: 100%; }
    at every screen size, and they run off the band's top and bottom edges under the kerbs. */
 .livery { position: relative; overflow: hidden; isolation: isolate; }
 .livery .wrap { padding-block: clamp(28px, 5vw, 60px); }
-.name-row { display: flex; align-items: center; gap: clamp(12px, 3vw, 32px); }
+.name-row { display: flex; justify-content: center; align-items: center; padding-right: 0.11em; font-size: clamp(4.6rem, 22vw, 15rem);   /* optical centring: the slanted letters lean left, so nudge the group back */ gap: clamp(12px, 3vw, 32px); }
 .badge { position: relative; flex: none; }
 .badge::before {
   content: ""; position: absolute; z-index: -1; top: -400%; bottom: -400%; left: 8%; width: 120%;
@@ -420,10 +420,10 @@ footer b { color: var(--label-hi); }
           <table class="spec team-spec">
             <caption class="tag"><b>Team sheet</b></caption>
             <tbody>
-              <tr><th scope="row">Role</th><td>Founder</td></tr>
+              <tr><th scope="row">Role</th><td>Team principal</td></tr>
               <tr><th scope="row">Reach</th><td>Waikato and NZ&#8209;wide</td></tr>
               <tr><th scope="row">Output</th><td>Photo&nbsp;/ Video&nbsp;/ Web&nbsp;/ Social&nbsp;media</td></tr>
-              <tr><th scope="row">Sector</th><td>Automotive first, not&nbsp;automotive&nbsp;only</td></tr>
+              <tr><th scope="row">Sector</th><td>Automotive first, all&nbsp;crafts&nbsp;welcome</td></tr>
             </tbody>
           </table>
           <div class="pole"><span class="slots" aria-hidden="true"><span class="p1">P1</span><span class="p1">P2</span><span class="p1">P3</span></span><p><b>P1, P2 and P3 are open.</b> SHIFT is taking on its first three founding clients.</p></div>
