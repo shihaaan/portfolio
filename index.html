@@ -14,8 +14,8 @@
 <meta property="og:site_name" content="Shihan">
 <meta property="og:title" content="Shihan · Portfolio">
 <meta property="og:description" content="UX design, cars and IT support. Home of The Uncover Project.">
-<meta property="og:url" content="https://shihan.co.nz/">
-<meta property="og:image" content="https://shihan.co.nz/og-racing.png">
+<meta property="og:url" content="https://www.shihan.co.nz/">
+<meta property="og:image" content="https://www.shihan.co.nz/og-racing.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -73,6 +73,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; background: var(--tarmac); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[tabindex="-1"]:focus { outline: none; }   /* sections focused after a nav jump: no box around the whole section */
 body { margin: 0; background: var(--tarmac); color: var(--white); font-family: var(--f-body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--tarmac); }
 a { color: inherit; }
@@ -568,6 +569,32 @@ footer b { color: var(--label-hi); }
       else selectEmail();
     });
   })();
+
+/* In-page links (logo, nav) scroll to their section without adding #top, #about etc. to the address bar,
+   so a copied link is always the clean site address. A link that arrives with a #section still jumps
+   there, then the ending is removed. */
+(function () {
+  var clean = function () { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2 || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var id = a.getAttribute("href").slice(1), t = document.getElementById(id);
+    if (!t) return;
+    e.preventDefault();
+    if (id === "top") window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    else t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");   /* keyboard and screen-reader focus follows the jump */
+    t.focus({ preventScroll: true });
+    clean();
+  });
+  if (location.hash) { window.addEventListener("load", function () { setTimeout(clean, 0); }); }
+  window.addEventListener("hashchange", function () {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t) t.scrollIntoView({ behavior: "auto", block: "start" });
+    clean();
+  });
+})();
 </script>
 </body>
 </html>
