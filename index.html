@@ -74,14 +74,14 @@
 html { scroll-behavior: smooth; scroll-padding-top: 64px; background: var(--tarmac); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 [tabindex="-1"]:focus { outline: none; }   /* sections focused after a nav jump: no box around the whole section */
-body { margin: 0; background: var(--tarmac); color: var(--white); font-family: var(--f-body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--tarmac); color: var(--white); font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--tarmac); }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 svg { max-width: 100%; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .wrap { max-width: 1200px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); }
-.tag { font-family: var(--f-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.tag { font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0; }
 .tag b { color: var(--label-hi); }
 
 /* Red-and-white kerb, angled like a real kerb's painted blocks */
@@ -96,15 +96,15 @@ svg { max-width: 100%; }
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--tarmac); border-bottom: 1px solid var(--line); }
 .bar .wrap { display: flex; align-items: stretch; min-height: 54px; gap: 0; }
 .bar-id { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.bar-no { display: grid; place-items: center; min-width: 46px; height: 34px; padding: 0 8px; background: var(--accent-fill); color: var(--on-accent); font-family: var(--f-num); font-weight: 700; font-size: 20px; transform: skewX(-12deg); }
+.bar-no { display: grid; place-items: center; min-width: 46px; height: 34px; padding: 0 8px; background: var(--accent-fill); color: var(--on-accent); font-family: var(--f-num); font-weight: 700; font-size: 1.25rem; transform: skewX(-12deg); }
 .bar-no span { display: block; transform: skewX(12deg); }
 .bar-name { font-family: var(--f-head); font-weight: 700; font-size: 1.5rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .bar nav { margin-left: auto; display: flex; align-items: stretch; }
-.bar nav a { display: flex; align-items: center; gap: 8px; padding: 0 14px; font-family: var(--f-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+.bar nav a { display: flex; align-items: center; gap: 8px; padding: 0 14px; font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
 .bar nav a i { font-style: normal; color: var(--label-hi); }
 .bar nav a:hover { color: var(--white); background: var(--surface); }
-@media (max-width: 480px) { .bar-name { display: none; } .bar nav a { padding: 0 9px; font-size: 11px; } .bar nav a i { display: none; } }
-@media (max-width: 374px) { .bar nav a { padding: 0 5px; letter-spacing: 0.04em; } }
+@media (max-width: 480px) { .bar-name { display: none; } .bar nav a { padding: 0 9px; font-size: 0.75rem; } .bar nav a i { display: none; } }
+@media (max-width: 374px) { .bar nav a { padding: 0 4px; letter-spacing: 0.02em; } }   /* smallest phones: keep 12px text, tighten the spacing instead */
 
 /* ── Hero ────────────────────────────────────────────────────── */
 .hero { position: relative; }
@@ -144,27 +144,27 @@ svg { max-width: 100%; }
 .hero-copy { min-width: 0; }
 .headline { font-family: var(--f-head); font-weight: 700; text-transform: uppercase; font-size: clamp(2.7rem, 5.6vw, 4.8rem); line-height: 0.95; margin: 0 0 18px; letter-spacing: 0.01em; text-wrap: balance; }
 .headline em { font-style: normal; color: var(--accent); }
-.lede { color: var(--muted); max-width: 44ch; margin: 0; font-size: 1.05rem; }
+.lede { color: var(--muted); max-width: 44ch; margin: 0; font-size: 1.0625rem; }
 .lede strong { color: var(--white); }
 
 /* Stage map (the route), styled like a circuit map */
 .stage { margin: 0; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
-.stage-head, .stage-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 10px 14px; font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.stage-head, .stage-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 10px 14px; font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .stage-head { border-bottom: 1px solid var(--line); }
 .stage-head b { color: var(--label-hi); }
 .stage-foot { border-top: 1px solid var(--line); color: var(--muted); font-weight: 400; }
 .stage svg { display: block; width: 100%; height: auto; padding: 10px 12px 4px; }
 .stage .g { stroke: var(--grid-line); stroke-width: 1; fill: none; }
 .stage .eq { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 5; fill: none; opacity: 0.6; }
-.stage .ax { font-family: var(--f-mono); font-size: 12px; fill: var(--muted); }
+.stage .ax { font-family: var(--f-mono); font-size: 0.75rem; fill: var(--muted); }
 .stage .route { stroke: var(--accent); stroke-width: 4; fill: none; stroke-dasharray: 10 8; stroke-linecap: round; }
-.stage .lbl { font-family: var(--f-mono); font-size: 14px; font-weight: 700; fill: var(--white); }
-.stage .lbl-s { font-family: var(--f-mono); font-size: 12px; fill: var(--muted); }
-.stage .mid { font-family: var(--f-mono); font-size: 14px; font-weight: 700; fill: var(--accent); }
+.stage .lbl { font-family: var(--f-mono); font-size: 0.875rem; font-weight: 700; fill: var(--white); }
+.stage .lbl-s { font-family: var(--f-mono); font-size: 0.75rem; fill: var(--muted); }
+.stage .mid { font-family: var(--f-mono); font-size: 0.875rem; font-weight: 700; fill: var(--accent); }
 .stage .dot-lk { fill: var(--accent); }
 .stage .dot-nz { fill: var(--tarmac); stroke: var(--white); stroke-width: 3; }
 .stage .halo-lk, .stage .halo-nz { fill: var(--accent); opacity: 0.18; }
-@media (max-width: 599px) { .stage .ax { font-size: 15px; } .stage .lbl { font-size: 19px; } .stage .lbl-s { font-size: 15px; } .stage .mid { font-size: 17px; } }
+@media (max-width: 599px) { .stage .ax { font-size: 0.9375rem; } .stage .lbl { font-size: 1.1875rem; } .stage .lbl-s { font-size: 0.9375rem; } .stage .mid { font-size: 1.0625rem; } }
 @media (prefers-reduced-motion: no-preference) { .stage .route { animation: drive 1.6s linear infinite; } @keyframes drive { to { stroke-dashoffset: -36; } } }
 
 /* ── Sections ────────────────────────────────────────────────── */
@@ -181,7 +181,7 @@ h2 {
   font-size: clamp(2.9rem, 8.4vw, 6.6rem); margin: 0; text-wrap: balance;
 }
 h2 .y { color: var(--accent); }
-.sec-note { color: var(--muted); max-width: 58ch; margin: 14px 0 0; font-size: 1.05rem; }
+.sec-note { color: var(--muted); max-width: 58ch; margin: 14px 0 0; font-size: 1.0625rem; }
 
 /* ── SHIFT Studio (my team) ─────────────────────────────────── */
 .team { display: grid; gap: 36px; max-width: 720px; }   /* stacked: keep the sheet and the SHIFT card at a readable width */
@@ -190,6 +190,7 @@ h2 .y { color: var(--accent); }
      other. The card is never cropped: its words are part of the picture. */
   .team { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 56px; align-items: center; max-width: none; }
 }
+.team-lede { color: var(--muted); font-size: 1.0625rem; max-width: 52ch; margin: 0; }
 .team-info { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-width: 0; }
 .team-spec { width: 100%; }
 .team-spec th, .team-spec td { vertical-align: middle; padding-top: 11px; }
@@ -199,11 +200,11 @@ h2 .y { color: var(--accent); }
 .slots { flex: none; display: flex; gap: 6px; }
 @media (max-width: 520px) { .pole { flex-direction: column; align-items: flex-start; gap: 12px; } }   /* phones: grid slots above the text */
 .p1 { flex: none; font-family: var(--f-num); font-weight: 700; font-size: 1.6rem; line-height: 1; padding: 6px 10px; background: var(--yellow); color: var(--ink-fixed); transform: skewX(-10deg); }
-.team-go { display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px; background: var(--accent-fill); color: var(--on-accent); text-decoration: none; font-family: var(--f-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.team-go { display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px; background: var(--accent-fill); color: var(--on-accent); text-decoration: none; font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .team-go:hover { background: var(--white); color: var(--tarmac); }
 .browser { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--muted); transition: border-color 0.15s ease, transform 0.15s ease; }
 .browser:hover { border-color: var(--accent); transform: translateY(-2px); }
-.browser-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+.browser-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; }
 .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--light-off); box-shadow: inset 0 0 0 1px var(--light-off-ring); }
 .browser-bar span { margin-left: 10px; padding: 3px 12px; background: var(--tarmac); border: 1px solid var(--line); }
 .shot { display: block; aspect-ratio: 1200 / 630; position: relative; overflow: hidden; }
@@ -213,6 +214,8 @@ h2 .y { color: var(--accent); }
 /* ── Entry list (projects) ───────────────────────────────────── */
 .entries { display: grid; gap: 16px; }
 @media (min-width: 820px) { .entries { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .entries { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* three projects, one row */
+@media (min-width: 820px) and (max-width: 1099px) { .entries > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .entry {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "top top" "text fig" "go go";
   grid-template-rows: auto 1fr auto;   /* same rows on every card; only the middle one stretches, so numbers and titles line up */
@@ -223,17 +226,17 @@ h2 .y { color: var(--accent); }
 a.entry:hover { border-color: var(--accent); transform: translateY(-2px); }
 .e-top { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .e-no { font-family: var(--f-num); font-weight: 700; font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1; color: var(--label-hi); transform: skewX(-10deg); }
-.e-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.e-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .e-status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 8px rgba(255, 221, 0, 0.7); }
 .e-text { grid-area: text; min-width: 0; align-self: start; }
 .e-name { display: block; font-family: var(--f-head); font-weight: 700; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 0.95; text-transform: uppercase; margin-bottom: 8px; }
-.e-desc { display: block; color: var(--muted); font-size: 0.975rem; }
+.e-desc { display: block; color: var(--muted); font-size: 1.0625rem; }
 .e-fig { grid-area: fig; align-self: center; color: var(--white); }
 .e-fig svg { display: block; height: 92px; width: auto; }
 .e-fig svg.fig-logo { height: 40px; }
 .e-go {
   grid-area: go; margin: 6px -22px 0; padding: 12px 22px; display: flex; justify-content: space-between; align-items: center;
-  border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 a.entry:hover .e-go { background: var(--accent-fill); color: var(--on-accent); }
@@ -246,28 +249,43 @@ a.entry:hover .e-go { background: var(--accent-fill); color: var(--on-accent); }
 @media (prefers-reduced-motion: reduce) { .entry, .e-go { transition: none; } a.entry:hover { transform: none; } }
 
 /* ── Driver profile (about) ──────────────────────────────────── */
-/* About: four blocks. Phones read story, cars panel, spec, stints. On desktop the paragraphs sit beside the driver
-   spec (similar heights), then the cars panel and the career stints each run the full width: the stints table is
-   too long to pair with anything, and full width keeps each role on one line, like a results sheet. */
-.profile { display: grid; gap: 40px; grid-template-areas: "story" "passion" "spec" "stints"; }
-.profile > .story { grid-area: story; } .profile > .passion { grid-area: passion; }
-.profile > .spec { grid-area: spec; } .profile > .stints { grid-area: stints; }
+/* About, desktop: the two short paragraphs sit side by side as an intro, then the career record and the cars
+   panel share the next row, and the red panel stretches to the record's height so both finish level.
+   Phones read: story, cars panel, record. */
+.profile { display: grid; gap: 40px; grid-template-areas: "story" "passion" "record"; }
+.profile > .story { grid-area: story; } .profile > .passion { grid-area: passion; } .profile > .record { grid-area: record; }
+.record { display: grid; gap: 20px; min-width: 0; }
 @media (min-width: 980px) {
-  .profile { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "story spec" "passion passion" "stints stints"; gap: 56px 64px; align-items: start; }
-  /* cars panel as a wide band: heading, words, button side by side */
-  .profile > .passion { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) auto; gap: 18px 40px; align-items: center; padding: 30px 32px; }
-  .profile > .passion h3, .profile > .passion p { margin: 0; }
+  .profile { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "story story" "record passion"; gap: 48px 64px; }
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+  .story p { margin: 0; max-width: none; }
+  .profile > .passion { align-self: stretch; display: flex; flex-direction: column; margin-top: 10px; }
+  .profile > .record { margin-top: 10px; }
+  .passion .p-links { margin-top: auto; }   /* links sit at the foot of the stretched panel */
 }
+.more { justify-self: start; width: max-content; font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 3px; }
+.more:hover { color: var(--white); }
 .story { min-width: 0; }
 .story p { margin: 0 0 18px; max-width: 62ch; }
 .story p:last-child { margin-bottom: 0; }
 .passion { margin: 10px 0 0; padding: 26px 26px 28px; background: var(--accent-fill); color: var(--on-accent); position: relative; }
 .passion::before { content: ""; position: absolute; inset: auto 0 100% 0; height: 10px; background: repeating-linear-gradient(115deg, var(--ink-fixed) 0 18px, var(--yellow) 18px 36px); }   /* yellow-and-black kerb, so it shows against the red panel */
 .passion h3 { font-family: var(--f-head); font-weight: 700; font-size: clamp(2.2rem, 4.2vw, 3rem); line-height: 0.95; text-transform: uppercase; margin: 0 0 12px; }
-.passion p { margin: 0 0 18px; }
-.passion a { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; background: var(--ink-fixed); color: var(--yellow); text-decoration: none; font-family: var(--f-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.passion p { margin: 0 0 18px; font-size: 1.0625rem; }
+.passion a { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; background: var(--ink-fixed); color: var(--yellow); text-decoration: none; font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .passion a:hover { background: var(--white); color: var(--tarmac); }
 .passion a:focus-visible { outline-color: var(--tarmac); }
+.p-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 4px 0 22px; padding: 0; }
+.p-tags li { font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 10px; border: 1px solid rgba(245, 245, 240, 0.55); }
+/* Two buttons of equal width: each column is as wide as the wider button. Side by side when they fit, stacked on phones. */
+.p-links { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; width: max-content; max-width: 100%; }
+.p-links > a { justify-content: center; }
+@media (max-width: 479px) { .p-links { grid-auto-flow: row; } }
+/* Instagram: a second button, outlined, so it is clearly a button but the website stays the main action */
+.passion a.p-ig { padding: 9px 14px; background: transparent; color: var(--on-accent); border: 2px solid var(--on-accent); text-transform: none; letter-spacing: 0.04em; }
+.passion a.p-ig:hover { background: var(--on-accent); color: var(--accent-fill); }
+.passion a.p-ig i { font-size: 1rem; }
+.passion .p-sign { margin: 18px 0 0; font-size: 0.75rem !important; padding-top: 14px; border-top: 1px solid rgba(245, 245, 240, 0.35); font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .ico { display: inline-flex; width: 18px; height: 18px; flex: none; align-items: center; justify-content: center; }
 .ico svg { width: 100%; height: 100%; }
 
@@ -275,14 +293,14 @@ a.entry:hover .e-go { background: var(--accent-fill); color: var(--on-accent); }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 caption { caption-side: top; text-align: left; padding-bottom: 10px; }
 th, td { text-align: left; vertical-align: top; padding: 11px 10px; border-bottom: 1px solid var(--line); }
-.spec th { width: 36%; font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 15px; }
+.spec th { width: 36%; font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 15px; }
 .spec tr:nth-child(odd) td, .spec tr:nth-child(odd) th { background: var(--surface); }
-.stints thead th { font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--white); }
-.stints .pos { width: 52px; font-family: var(--f-num); font-weight: 700; font-size: 20px; color: var(--muted); padding-top: 14px; }
+.stints thead th { font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--white); }
+.stints .pos { width: 52px; font-family: var(--f-num); font-weight: 700; font-size: 1.25rem; color: var(--muted); padding-top: 14px; }
 .stints .who b { display: block; }
 .stints .cls .now { color: var(--accent); }   /* current roles */
 .stints .who small { display: block; color: var(--muted); font-size: 0.9rem; }
-.stints .cls { font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: right; padding-top: 15px; }
+.stints .cls { font-family: var(--f-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: right; padding-top: 15px; }
 @media (max-width: 480px) {
   .stints, .stints tbody, .stints tr, .stints td { display: block; }
   .stints thead { display: none; } .stints caption { display: block; }
@@ -304,7 +322,7 @@ th, td { text-align: left; vertical-align: top; padding: 11px 10px; border-botto
 .copy { font: 700 12px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; padding: 13px 18px; background: var(--yellow); color: var(--ink-fixed); border: 0; transform: skewX(-10deg); }
 .copy span { display: inline-block; transform: skewX(10deg); }
 .copy:hover { background: var(--white); color: var(--tarmac); }
-.copy-status { font-family: var(--f-mono); font-size: 12px; color: var(--label-hi); }
+.copy-status { font-family: var(--f-mono); font-size: 0.75rem; color: var(--label-hi); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 28px; }
 .links a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-family: var(--f-mono); font-size: 0.875rem; text-decoration: none; color: var(--muted); }
 .links a:hover { color: var(--white); }
@@ -322,7 +340,7 @@ footer { background: var(--tarmac); }
 :root[data-theme="light"] .theme .moon { display: block; }
 :root[data-theme="dark"] .theme .sun { display: block; }
 :root[data-theme="dark"] .theme .moon { display: none; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 20px 28px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 20px 28px; font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 footer b { color: var(--label-hi); }
 </style>
 </head>
@@ -394,22 +412,12 @@ footer b { color: var(--label-hi); }
   <section class="lap studio" id="studio" aria-labelledby="studio-h">
     <div class="wrap">
       <div class="sec-head">
-        <div class="lights" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><span class="tag">Constructor</span></div>
         <h2 id="studio-h">SHIFT <span class="y">Studio</span></h2>
-        <p class="sec-note">Where cars, design and the web meet for work. Photography, video, web and social for the businesses, clubs and creators that keep car culture moving, and for anyone who takes pride in their craft.</p>
       </div>
 
       <div class="team">
         <div class="team-info">
-          <table class="spec team-spec">
-            <caption class="tag"><b>Team sheet</b></caption>
-            <tbody>
-              <tr><th scope="row">Role</th><td>Team principal</td></tr>
-              <tr><th scope="row">Reach</th><td>Waikato and NZ&#8209;wide</td></tr>
-              <tr><th scope="row">Output</th><td>Photo&nbsp;/ Video&nbsp;/ Web&nbsp;/ Social</td></tr>
-              <tr><th scope="row">Sector</th><td>Cars &amp; culture</td></tr>
-            </tbody>
-          </table>
+          <p class="team-lede">Where cars, design and the web meet for work. Photography, video, web and social for the businesses, clubs and creators that keep car culture moving, and for anyone who takes pride in their craft.</p>
           <div class="pole"><span class="slots" aria-hidden="true"><span class="p1">P1</span><span class="p1">P2</span><span class="p1">P3</span></span><p><b>P1, P2 and P3 are open.</b> SHIFT is taking on its first three founding clients.</p></div>
           <a class="team-go" href="https://www.shiftstudio.co.nz/" target="_blank" rel="noopener">Visit shiftstudio.co.nz <span aria-hidden="true">→</span></a>
         </div>
@@ -424,7 +432,6 @@ footer b { color: var(--label-hi); }
   <section class="lap" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="sec-head">
-        <div class="lights" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><span class="tag">Entry list</span></div>
         <h2 id="work-h">The Uncover <span class="y">Project</span></h2>
         <p class="sec-note">Websites that explain something I love to people new to it, from two countries to Japan's car culture.</p>
       </div>
@@ -448,11 +455,6 @@ footer b { color: var(--label-hi); }
           <span class="e-fig"><svg class="fig fig-logo" viewBox="56 127 268 131" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Uncover JDM logo"> <path d="M134.2 186.2V220.1C134.2 232.1 131.1 241.2 124.9 247.6C118.8 253.8 109 257 95.7 257C88 257 80.9 255.8 74.3 253.6C67.9 251.4 62.1 248.4 57.1 244.9C58.3 240.9 59.3 237.1 60 233.4C60.8 229.8 61.4 225.8 61.8 221.4C68.4 226.8 74.4 230.4 80 232.5C85.6 234.5 90.9 235.6 95.9 235.6C101.2 235.6 104.9 234.4 107.2 232C109.4 229.6 110.6 225.6 110.6 219.8V212.5C110.6 202.1 110.3 193.4 109.8 186.2H134.2ZM172.6 185.2C184.7 185.2 194.2 186.7 201.1 189.7C208.1 192.5 213 196.6 215.7 201.8C218.5 206.9 220 213.2 220 220.7C220 227.8 218.4 234 215.2 239.3C212 244.6 207.2 248.7 200.8 251.7C194.4 254.6 186.5 256 177.1 256C171.4 256 165.6 256 159.8 256C153.9 256 147.9 256 141.9 255.9C142.4 243.3 142.7 231.6 142.7 220.7C142.7 209.7 142.4 198.2 141.9 186.2C149.5 185.6 159.8 185.2 172.6 185.2ZM179.8 236.9C185.8 236.9 189.7 235.5 191.7 232.6C193.7 229.7 194.7 225.7 194.7 220.7C194.7 215.8 193.6 211.9 191.5 208.9C189.5 205.9 185.6 204.4 179.8 204.4C173.6 204.4 169 204.5 165.9 204.9V236.9H179.8ZM315.5 186.3L323 256H298.1L296.6 206.3L287 256H261.8L252 206.7L250.6 256H225.7L233.2 186.3H265.8L274.2 231.7L281.5 186.3H315.5Z" fill="currentColor"/> <path d="M81.6 128.9H91.5V144.8C91.4 148.8 90.1 152 87.4 154.6C84.8 157.1 80.4 158.4 74.2 158.4C67.9 158.4 63.6 157.2 61.3 154.8C59 152.3 57.8 149.1 57.9 145.1V128.9H67.8V144.5C67.8 145.7 67.9 146.6 68 147.4C68.2 148.1 68.8 148.8 69.7 149.4C70.7 150 72.2 150.4 74.3 150.4C76.6 150.4 78.3 150 79.4 149.4C80.4 148.7 81 148 81.2 147.2C81.4 146.4 81.6 145.4 81.6 144.1V128.9ZM130.6 129C130.4 133.5 130.4 138.3 130.4 143.5C130.4 148.7 130.4 153.5 130.6 158H116.3L106.6 136.2L107.4 158H97.1C97.3 152.8 97.4 148 97.4 143.5C97.4 139 97.3 134.2 97.1 129H111.8L121.5 151.4L120.8 129H130.6ZM153.8 158.4C147.8 158.4 143.4 157.1 140.5 154.6C137.7 152 136.2 148.3 136.2 143.6C136.2 138.8 137.7 135.1 140.5 132.3C143.4 129.5 147.8 128.1 153.8 128.1C162.3 128.1 167.9 131 170.8 136.8C168.4 137.6 165.5 138.9 162.3 140.5C161.5 139 160.3 137.9 158.6 137.2C157 136.5 155.3 136.1 153.6 136.1C151 136.1 149.1 136.8 147.8 138.2C146.6 139.5 146 141.1 146 143.1C146 145.3 146.6 147 148 148.4C149.3 149.7 151.4 150.4 154.2 150.4C156.4 150.4 158.1 150 159.4 149.3C160.7 148.5 161.7 147.4 162.3 145.8C164.5 146.9 167.3 148.3 170.7 149.7C169.4 152.9 167.2 155.2 164 156.5C160.9 157.8 157.5 158.4 153.8 158.4ZM193 158.4C186.8 158.4 182.4 157.1 179.5 154.4C176.6 151.8 175.2 148 175.2 143.2C175.2 138.5 176.6 134.8 179.4 132.1C182.3 129.5 186.8 128.1 193 128.1C199.1 128.1 203.6 129.5 206.5 132.1C209.4 134.8 210.8 138.5 210.8 143.2C210.8 148.1 209.4 151.8 206.5 154.4C203.7 157.1 199.1 158.4 193 158.4ZM193 150.2C195.9 150.2 198 149.7 199.4 148.6C200.7 147.4 201.3 145.6 201.3 143.2C201.3 140.9 200.7 139.1 199.4 138C198 136.9 195.9 136.3 193 136.3C190 136.3 187.9 136.9 186.6 138C185.3 139.1 184.6 140.9 184.6 143.2C184.6 145.6 185.3 147.4 186.6 148.5C187.9 149.7 190 150.2 193 150.2ZM248.4 129L245.8 135.1C243.4 140.5 241.6 144.8 240.3 148.1C238.9 151.3 237.7 154.6 236.6 158H224.6C223.5 154.7 222.3 151.4 221 148.2C219.7 144.9 217.9 140.8 215.7 135.7C215.3 134.9 214.4 132.6 212.8 129H223.9C224.7 131.5 225.9 134.9 227.5 138.9C228.9 142.5 230 145.6 230.8 148.2C231.4 146.4 232.1 144.4 232.8 142.3C233.6 140.2 234.1 138.9 234.3 138.5C235.8 134.4 237 131.2 237.7 129H248.4ZM262.4 150.7C272.5 150.6 279.8 150.5 284.4 150.2C284.2 151.3 284.1 152.5 284 153.6C284 154.8 284 156.2 284 158H252.9C253.1 152.8 253.2 148 253.2 143.5C253.2 139 253.1 134.1 252.9 129H284V136.2H262.4V140C263.6 140.1 265.5 140.1 268 140.1C272.3 140.1 276.7 140 281.2 139.8V146.7C276.7 146.6 272.3 146.5 268 146.5C265.5 146.5 263.6 146.5 262.4 146.5V150.7ZM322.1 138.6C322.1 141 321.6 142.9 320.4 144.5C319.3 146.1 317.4 147.3 314.6 148C314.9 148.4 315.2 148.8 315.3 149L321.8 158H310.9C309.7 155.8 307.9 152.7 305.3 148.7H299.5V158H290C290.2 152.8 290.3 148 290.3 143.5C290.3 139 290.2 134.1 290 129H299.5V129H307.7C313 129 316.8 129.9 318.9 131.6C321.1 133.3 322.1 135.7 322.1 138.6ZM299.5 136.7V141.2H304.9C307.1 141.2 308.8 141.2 310 141C311.1 140.9 312 140.6 312.4 140.3C312.9 140 313.1 139.5 313.1 138.9C313.1 138.3 312.9 137.9 312.5 137.6C312 137.2 311.2 137 310.1 136.9C308.9 136.7 307.1 136.7 304.9 136.7H299.5Z" fill="currentColor"/> </svg></span>
           <span class="e-go">Visit site <span aria-hidden="true">→</span></span>
         </a>
-        <div class="entry garage" id="case-studies">
-          <span class="e-top"><span class="e-no">04</span><span class="e-status">In the garage</span></span>
-          <span class="e-text"><span class="e-name">UX case studies</span><span class="e-desc">Being written up now.</span></span>
-          <span class="e-go">Coming soon</span>
-        </div>
       </div>
     </div>
   </section>
@@ -460,43 +462,38 @@ footer b { color: var(--label-hi); }
   <section class="lap" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <div class="sec-head">
-        <div class="lights" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><span class="tag">Driver profile</span></div>
         <h2 id="about-h">UX, IT <span class="y">and cars</span></h2>
       </div>
       <div class="profile">
         <div class="story">
-          <p>I spent three-plus years as a UX designer in Sri Lanka before moving to New Zealand to study. My master's research looked at prompt suggestions in generative AI interfaces like ChatGPT, and how they help people get started.</p>
-          <p>Today I work in IT support for Ebbett, looking after users, devices and systems. It brings together IT, UX and cars, the three things I love most, and I design internal tools and dashboards along the way.</p>
-          <p>Outside work, I love using Claude to turn ideas into real things. The Uncover Project is my passion project, websites about the places I call home and the cars I love, made simply because I wanted them to exist.</p>
+          <p>I spent three-plus years as a UX designer in Sri Lanka, then moved to New Zealand for a master's, researching how prompt suggestions help people get started with AI tools like ChatGPT.</p>
+          <p>Today I work in IT support for Ebbett, where IT, UX and cars all meet, and I design internal tools along the way. Outside work, I use Claude to turn ideas into real things, like The Uncover Project.</p>
         </div>
         <div class="passion">
           <h3>Cars are my biggest passion.</h3>
-          <p>I notice the details most people walk past: the line of a panel, the shape of a wheel, the way light moves across paint. SS96 MEDIA is where I photograph them, for people who believe cars have soul. And whenever I can, I'm out on track with my car club.</p>
-          <a href="https://www.instagram.com/ss96media/" target="_blank" rel="noopener"><span class="ico"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>See SS96 MEDIA <span aria-hidden="true">→</span></a>
+          <p>I notice the details most people walk past: the line of a panel, the shape of a wheel, the way light moves across paint. SS96 is where I share them, with photos from meets, motorsport and builds, for people who believe cars have soul. And whenever I can, I'm out on track in my GT86 with my car club.</p>
+          <ul class="p-tags" aria-label="What I shoot for SS96"><li>Meets</li><li>Motorsport</li><li>Builds</li><li>Unique cars</li><li>Moments</li></ul>
+          <div class="p-links">
+            <a class="p-go" href="https://www.ss96.co.nz/" target="_blank" rel="noopener">Visit ss96.co.nz <span aria-hidden="true">→</span></a>
+            <a class="p-ig" href="https://www.instagram.com/ss96media/" target="_blank" rel="noopener" aria-label="SS96 MEDIA on Instagram: @ss96media"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span aria-hidden="true">@ss96media</span></a>
+          </div>
+          <p class="p-sign" aria-hidden="true">SS96 · See you at the next meet.</p>
         </div>
-        <table class="spec">
-          <caption class="tag"><b>Driver spec</b></caption>
-          <tbody>
-            <tr><th scope="row">Origin</th><td>Panadura, Sri Lanka</td></tr>
-            <tr><th scope="row">Based</th><td>Aotearoa New Zealand</td></tr>
-            <tr><th scope="row">Disciplines</th><td>Cars / UX design / IT support</td></tr>
-            <tr><th scope="row">Drives</th><td>GT86</td></tr>
-          </tbody>
-        </table>
+        <div class="record">
         <table class="stints">
           <caption class="tag"><b>Career stints</b> · newest first</caption>
           <thead><tr><th scope="col">Stint</th><th scope="col">Role and team</th><th scope="col" style="text-align:right">Class</th></tr></thead>
           <tbody>
-            <tr><td class="pos">08</td><td class="who"><b>IT Support</b><small>Mustard Technology <span aria-hidden="true">→</span><span class="sr-only">, working for</span> Ebbett</small></td><td class="cls"><span class="now">Now</span> · Automotive</td></tr>
-            <tr><td class="pos">07</td><td class="who"><b>Founder</b><small>SHIFT Studio&nbsp; · &nbsp;On The Side</small></td><td class="cls"><span class="now">Now</span> · Creative</td></tr>
-            <tr><td class="pos">06</td><td class="who"><b>Visitor Experience Representative</b><small>Hamilton Gardens, Zoo &amp; Waikato Museum</small></td><td class="cls"><span class="now">Now</span> · Tourism</td></tr>
-            <tr><td class="pos">05</td><td class="who"><b>Service Advisor</b><small>Ebbett Audi &amp; CUPRA</small></td><td class="cls">Automotive</td></tr>
-            <tr><td class="pos">04</td><td class="who"><b>Groomer (Sales)</b><small>Ebbett Hamilton</small></td><td class="cls">Automotive</td></tr>
+            <tr><td class="pos">06</td><td class="who"><b>IT Support</b><small>Mustard Technology <span aria-hidden="true">→</span><span class="sr-only">, working for</span> Ebbett</small></td><td class="cls"><span class="now">Now</span> · Automotive</td></tr>
+            <tr><td class="pos">05</td><td class="who"><b>Founder</b><small>SHIFT Studio&nbsp; · &nbsp;On The Side</small></td><td class="cls"><span class="now">Now</span> · Creative</td></tr>
+            <tr><td class="pos">04</td><td class="who"><b>Service Advisor</b><small>Ebbett Audi &amp; CUPRA</small></td><td class="cls">Automotive</td></tr>
             <tr><td class="pos">03</td><td class="who"><b>Master of Applied IT</b><small>WINTEC, New Zealand</small></td><td class="cls">Master's</td></tr>
             <tr><td class="pos">02</td><td class="who"><b>UX Designer</b><small>Dialog Axiata PLC, Sri Lanka</small></td><td class="cls">Telecommunications</td></tr>
             <tr><td class="pos">01</td><td class="who"><b>Bachelor's Degree in IT</b><small>SLIIT, Sri Lanka</small></td><td class="cls">Bachelor's</td></tr>
           </tbody>
         </table>
+        <a class="more" href="https://www.linkedin.com/in/shihansabir/" target="_blank" rel="noopener">Full history on LinkedIn <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -515,7 +512,6 @@ footer b { color: var(--label-hi); }
   <section class="lap contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="sec-head">
-        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span class="tag">Lights out</span></div>
         <h2 id="contact-h">Say <span class="y">kia ora</span>, or <span class="y">āyubōwan</span>.</h2>
       </div>
       <div class="email-row">
