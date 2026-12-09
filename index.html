@@ -120,10 +120,10 @@ h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.15;
 p{margin:0 0 .85em}
 p:last-child{margin-bottom:0}
 .sec{padding:40px 0 44px;border-top:1px solid var(--rule)}
-.sec-head{display:grid;grid-template-columns:clamp(60px,8vw,92px) 1fr;gap:0 20px;align-items:baseline;margin-bottom:26px}
-.sec-no{font-family:var(--f-display);font-weight:700;font-size:clamp(36px,6.4vw,56px);line-height:1;
-  position:relative;top:calc(0.690 * (clamp(36px,6.4vw,56px) - clamp(28px,5vw,38px)));letter-spacing:-.015em;color:var(--numeral);font-variant-numeric:tabular-nums;margin:0}
-.sec-no::after{content:"";display:block;width:24px;height:1px;background:var(--mark);margin-top:10px}
+.sec-head{display:grid;grid-template-columns:clamp(58px,10.4vw,90px) 1fr;gap:0 20px;align-items:baseline;margin-bottom:26px}
+.sec-no{font-family:var(--f-display);font-weight:700;font-size:clamp(42px,8vw,68px);line-height:1;
+  position:relative;top:calc(0.690 * (clamp(42px,8vw,68px) - clamp(28px,5vw,38px)));letter-spacing:-.015em;white-space:nowrap;color:var(--numeral);font-variant-numeric:tabular-nums;margin:0}
+.sec-no::after{content:"";display:block;width:26px;height:1px;background:var(--mark);margin-top:10px}
 .sec-head>div{padding-top:0}
 /* Cap-height alignment. The .sec-no rule above nudges the number down by a hardcoded
    cap ratio, which is only correct while Barlow Condensed is the font that actually
