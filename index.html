@@ -92,15 +92,15 @@
 :root{
   color-scheme:light;
   --paper:#f1efe9; --panel:#fbfaf6; --rule:#c6ccd8; --ink:#17203a; --muted:#5c6878;
-  --accent:#2a4fa8; --mark:#2f4e9e; --live:#b83d10; --brand:#d44b18; --slash:#a9b0bf; --tint:rgba(29,78,192,.12); --tint-warn:rgba(198,128,18,.16); --tint-hot:rgba(212,75,24,.18);
+  --accent:#2a4fa8; --mark:#2f4e9e; --numeral:#2f4e9e; --live:#b83d10; --brand:#d44b18; --slash:#a9b0bf; --tint:rgba(29,78,192,.12); --tint-warn:rgba(198,128,18,.16); --tint-hot:rgba(212,75,24,.18);
   --feat-bg:#121213; --feat-ink:#f1efe9; --feat-muted:#b4b0a8; --feat-line:rgba(241,239,233,.18); --feat-accent:#ff5a1f;
   --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
   --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --gut:clamp(16px,4vw,40px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0f1523;--panel:#161d2e;--rule:#2b3448;--ink:#e9ecf3;--muted:#959db0;--accent:#9ab4ff;--mark:#96aee8;--live:#ff8347;--brand:#ff7034;--slash:#5e667a;--tint:rgba(127,166,255,.14);--tint-warn:rgba(255,190,90,.14);--tint-hot:rgba(255,112,52,.18);--feat-bg:#1b2030;--feat-ink:#eef0f5;--feat-muted:#a6adbd;--feat-line:#394154;--feat-accent:#ff5a1f}}
-:root[data-theme="dark"]{color-scheme:dark;--paper:#0f1523;--panel:#161d2e;--rule:#2b3448;--ink:#e9ecf3;--muted:#959db0;--accent:#9ab4ff;--mark:#96aee8;--live:#ff8347;--brand:#ff7034;--slash:#5e667a;--tint:rgba(127,166,255,.14);--tint-warn:rgba(255,190,90,.14);--tint-hot:rgba(255,112,52,.18);--feat-bg:#1b2030;--feat-ink:#eef0f5;--feat-muted:#a6adbd;--feat-line:#394154;--feat-accent:#ff5a1f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0f1523;--panel:#161d2e;--rule:#2b3448;--ink:#e9ecf3;--muted:#959db0;--accent:#9ab4ff;--mark:#96aee8;--numeral:#96aee8;--live:#ff8347;--brand:#ff7034;--slash:#5e667a;--tint:rgba(127,166,255,.14);--tint-warn:rgba(255,190,90,.14);--tint-hot:rgba(255,112,52,.18);--feat-bg:#1b2030;--feat-ink:#eef0f5;--feat-muted:#a6adbd;--feat-line:#394154;--feat-accent:#ff5a1f}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0f1523;--panel:#161d2e;--rule:#2b3448;--ink:#e9ecf3;--muted:#959db0;--accent:#9ab4ff;--mark:#96aee8;--numeral:#96aee8;--live:#ff8347;--brand:#ff7034;--slash:#5e667a;--tint:rgba(127,166,255,.14);--tint-warn:rgba(255,190,90,.14);--tint-hot:rgba(255,112,52,.18);--feat-bg:#1b2030;--feat-ink:#eef0f5;--feat-muted:#a6adbd;--feat-line:#394154;--feat-accent:#ff5a1f}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:74px;background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -120,15 +120,34 @@ h3{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.15;
 p{margin:0 0 .85em}
 p:last-child{margin-bottom:0}
 .sec{padding:40px 0 44px;border-top:1px solid var(--rule)}
-.sec-head{display:grid;grid-template-columns:clamp(78px,11vw,124px) 1fr;gap:0 22px;align-items:start;margin-bottom:26px}
-.sec-no{font-family:var(--f-display);font-weight:700;font-size:clamp(46px,9vw,76px);line-height:.78;letter-spacing:-.015em;color:var(--mark);font-variant-numeric:tabular-nums;margin:0}
-.sec-no::after{content:"";display:block;width:28px;height:1px;background:var(--mark);margin-top:13px}
-.sec-head>div{padding-top:5px}
+.sec-head{display:grid;grid-template-columns:clamp(60px,8vw,92px) 1fr;gap:0 20px;align-items:baseline;margin-bottom:26px}
+.sec-no{font-family:var(--f-display);font-weight:700;font-size:clamp(36px,6.4vw,56px);line-height:1;
+  position:relative;top:calc(0.690 * (clamp(36px,6.4vw,56px) - clamp(28px,5vw,38px)));letter-spacing:-.015em;color:var(--numeral);font-variant-numeric:tabular-nums;margin:0}
+.sec-no::after{content:"";display:block;width:24px;height:1px;background:var(--mark);margin-top:10px}
+.sec-head>div{padding-top:0}
+/* Cap-height alignment. The .sec-no rule above nudges the number down by a hardcoded
+   cap ratio, which is only correct while Barlow Condensed is the font that actually
+   renders. Where text-box-trim exists, the browser trims each box to its own font's
+   cap height, so plain align-items:start lines the cap tops up with no constant at
+   all - and the number's trailing descender space goes with it, tightening the bar. */
+@supports (text-box-trim:trim-start){
+  /* Trimming removes the leading that baseline alignment used to add above each
+     heading, so the space under the section rule is restored deliberately here
+     instead of arriving as a side effect of the number's line box. */
+  .sec-head{align-items:start;padding-top:clamp(11px,1.9vw,21px)}
+  .sec-no{top:0}
+  .sec-no>span{display:block;text-box-trim:trim-both;text-box-edge:cap alphabetic}
+  .sec-head h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+}
 .sec-note{color:var(--muted);font-size:15px;max-width:62ch;margin-top:8px}
 @media (max-width:560px){
   .sec-head{grid-template-columns:1fr;gap:10px 0}
   .sec-head>div{padding-top:0}
+  .sec-no{top:0}
   .sec-no::after{margin-top:8px}
+}
+@supports (text-box-trim:trim-start){
+  @media (max-width:560px){.sec-head{row-gap:15px}}
 }
 /* ruled label/value rows */
 .rows{margin:0;display:grid;grid-template-columns:minmax(140px,210px) 1fr;border-top:1px solid var(--rule)}
@@ -291,7 +310,7 @@ p:last-child{margin-bottom:0}
 <section class="sec" id="studio" aria-labelledby="studio-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="sec-no">1.0</p>
+      <p class="sec-no"><span>1.0</span></p>
       <div>
         <h2 id="studio-h">SHIFT Studio</h2>
         <p class="sec-note">Photography, video, web and social &#183; on the side</p>
@@ -334,7 +353,7 @@ p:last-child{margin-bottom:0}
 <section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="sec-no">2.0</p>
+      <p class="sec-no"><span>2.0</span></p>
       <div>
         <h2 id="work-h">The Uncover Project</h2>
         <p class="sec-note">Websites that explain something I love to people new to it.</p>
@@ -387,7 +406,7 @@ p:last-child{margin-bottom:0}
 <section class="sec" id="about" aria-labelledby="about-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="sec-no">3.0</p>
+      <p class="sec-no"><span>3.0</span></p>
       <div>
         <h2 id="about-h">UX, Cars &amp; IT</h2>
         <p class="sec-note">The three things I am most passionate about.</p>
@@ -451,7 +470,7 @@ table.hist .cls{font-family:var(--f-mono);font-size:12.5px;text-align:right;whit
 <section class="sec" id="history" aria-labelledby="history-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="sec-no">4.0</p>
+      <p class="sec-no"><span>4.0</span></p>
       <div>
         <h2 id="history-h">Career stints</h2>
         <p class="sec-note">Newest first.</p>
@@ -489,7 +508,7 @@ table.hist .cls{font-family:var(--f-mono);font-size:12.5px;text-align:right;whit
 <section class="sec" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="sec-no">5.0</p>
+      <p class="sec-no"><span>5.0</span></p>
       <div>
         <h2 id="contact-h">Say kia ora, or &#257;yub&#333;wan.</h2>
       </div>
