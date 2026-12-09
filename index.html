@@ -304,6 +304,15 @@ p:last-child{margin-bottom:0}
 .shift-cta{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--feat-accent);color:var(--feat-bg);border:1px solid var(--feat-accent);text-decoration:none;padding:11px 17px}
 .shift-cta:hover{background:none;color:var(--feat-accent)}
 @media (max-width:620px){.slots{grid-template-columns:1fr 1fr}.slot:first-child{grid-column:1/-1}}
+/* Shift light, carried over from shiftstudio.co.nz: twelve bars sweeping green to
+   amber to orange on an 80ms stagger, then holding lit before they drop out. */
+.leds{display:flex;gap:6px;margin:0 0 24px}
+.led{flex:1;height:10px;animation:rev 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * .08s)}
+.led-g{background:#3ddc84}
+.led-a{background:#ffc21a}
+.led-o{background:var(--feat-accent)}
+@keyframes rev{0%,8%{opacity:.14}20%,78%{opacity:1}92%,100%{opacity:.14}}
+@media (prefers-reduced-motion:reduce){.led{animation:none;opacity:1}}
 </style>
 <style>
 </style>
@@ -317,6 +326,7 @@ p:last-child{margin-bottom:0}
       </div>
     </div>
     <div class="shift">
+      <div class="leds" aria-hidden="true"><span class="led led-g" style="--i:0"></span><span class="led led-g" style="--i:1"></span><span class="led led-g" style="--i:2"></span><span class="led led-g" style="--i:3"></span><span class="led led-a" style="--i:4"></span><span class="led led-a" style="--i:5"></span><span class="led led-a" style="--i:6"></span><span class="led led-a" style="--i:7"></span><span class="led led-o" style="--i:8"></span><span class="led led-o" style="--i:9"></span><span class="led led-o" style="--i:10"></span><span class="led led-o" style="--i:11"></span></div>
       <p class="shift-tag">Driven by creativity. Fuelled by culture.</p>
       <h3 class="shift-lead">Where cars, design and the web meet for work.</h3>
       <p class="shift-body">For the businesses, clubs and creators that keep car culture moving, and for anyone who takes pride in their craft.</p>
